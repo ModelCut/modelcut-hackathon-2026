@@ -1,0 +1,40 @@
+# Lista blanca: se excluye todo y solo se admite lo que copia el Dockerfile.
+# Así nunca entran .env, credenciales, datos, copias de seguridad, registros, pruebas, fixtures ni documentación.
+*
+!Dockerfile
+!requirements-prod.txt
+!server.py
+!seed.py
+!fabrication.py
+!doc_i18n.py
+!core/
+!engine/
+!routes/
+!ai/
+!pdf/
+!scripts/
+
+# Aun dentro de las carpetas admitidas, nunca:
+**/__pycache__
+**/*.pyc
+**/*.pyo
+**/.env
+**/.env.*
+**/*.env
+**/*.pem
+**/*.key
+**/*.p12
+**/*credentials*
+**/*secret*.json
+**/*token*.json
+**/*.log
+**/*.bak
+**/*.backup
+**/*.dump
+**/*.bson
+**/*.zip
+**/*.tar*
+**/*.sqlite*
+**/tests
+**/fixtures
+**/*.md

@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Recordatorio antes de editar el motor",
+      "trigger": "PreToolUse",
+      "matcher": "fs_write|str_replace|fs_append",
+      "action": {
+        "type": "agent",
+        "prompt": "Si esta escritura toca backend/engine/ o backend/tests/test_kiro_parity.py, detente: el motor de despiece solo se modifica con autorización explícita del fundador y después hay que ejecutar las pruebas del motor y de paridad (586 passed, 169 xfailed de referencia). Nunca escribas valores de credenciales ni contenido de archivos .env."
+      }
+    }
+  ]
+}

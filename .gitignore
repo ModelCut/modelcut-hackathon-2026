@@ -1,0 +1,52 @@
+# Secrets and local configuration (never commit)
+.env
+.env.*
+*.env
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+*.pem
+*.key
+*.p12
+*credentials*.json
+*token*.json
+.firebaserc
+.firebase/
+memory/
+
+# Dependencies and environments
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Builds and caches
+frontend/build/
+build/
+dist/
+coverage/
+.cache/
+.pytest_cache/
+.ruff_cache/
+*.tsbuildinfo
+
+# Logs, data and dumps
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.dump
+*.bson
+*.sqlite*
+dump.rdb
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Local agent configuration (the published proposals live in .kiro/hooks-propuestos)
+.kiro/hooks/

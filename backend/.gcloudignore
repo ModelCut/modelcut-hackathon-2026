@@ -1,0 +1,46 @@
+# Qué sube `gcloud builds submit backend` a Cloud Build (sintaxis de .gitignore). gcloud NO lee .dockerignore para
+# decidir qué sube: sin este archivo subiría también .env, .venv y las pruebas. Lista blanca, igual que .dockerignore.
+# Comprobar antes de compilar: gcloud meta list-files-for-upload backend
+*
+!Dockerfile
+!.dockerignore
+!requirements-prod.txt
+!server.py
+!seed.py
+!fabrication.py
+!doc_i18n.py
+!core/
+!core/**
+!engine/
+!engine/**
+!routes/
+!routes/**
+!ai/
+!ai/**
+!pdf/
+!pdf/**
+!scripts/
+!scripts/**
+
+# Aun dentro de las carpetas admitidas, nunca:
+__pycache__/
+*.pyc
+*.pyo
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.p12
+*credentials*
+*secret*.json
+*token*.json
+*.log
+*.bak
+*.dump
+*.bson
+*.zip
+*.tar*
+*.md
+tests/
+fixtures/

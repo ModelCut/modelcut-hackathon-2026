@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ModelCut design tokens — single source for brand colors & type */
+:root {
+  --mc-chestnut: #8B5A3C;
+  --mc-chestnut-dark: #74492E;
+  --mc-chestnut-soft: #F5EBE4;
+  --mc-orange: #FF7300;
+  --mc-ink: #111827;
+  --mc-cream: #FBF5EE;
+  --mc-muted: #64748B;
+  --mc-line: #E7DED4;
+}
+
+body {
+  margin: 0;
+  font-family: "IBM Plex Sans", system-ui, sans-serif;
+  background: var(--mc-cream);
+  color: var(--mc-ink);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4, .font-display { font-family: "Outfit", sans-serif; letter-spacing: -0.02em; }
+.font-mono, code { font-family: "JetBrains Mono", monospace; }
+::selection { background: var(--mc-orange); color: white; }
+
+@layer base {
+  :root {
+    --background: 33 67% 96%;
+    --foreground: 221 39% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 221 39% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 221 39% 11%;
+    --primary: 221 39% 11%;
+    --primary-foreground: 33 67% 96%;
+    --secondary: 23 43% 93%;
+    --secondary-foreground: 22 40% 39%;
+    --muted: 30 30% 93%;
+    --muted-foreground: 215 16% 47%;
+    --accent: 23 43% 93%;
+    --accent-foreground: 221 39% 11%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 30 24% 87%;
+    --input: 30 24% 85%;
+    --ring: 22 40% 39%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground; }
+}
+
+.mc-grain {
+  background-image: radial-gradient(rgba(139, 90, 60, 0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+.mc-card { @apply bg-white rounded-2xl border border-[var(--mc-line)]; }
+.mc-fade { animation: mcFade .45s ease both; }
+@keyframes mcFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+.mc-label { @apply text-[11px] font-mono uppercase tracking-wider text-slate-500; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
+
+@layer base {
+  [data-debug-wrapper="true"] { display: contents !important; }
+}

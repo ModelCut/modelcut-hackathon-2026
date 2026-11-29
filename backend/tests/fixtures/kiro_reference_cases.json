@@ -1,0 +1,236 @@
+{
+  "_doc": "Casos de referencia del motor de Kiro (Kiro/docs/architecture/motor-despiece.md §5, valores exactos comprobados por packages/despiece/src/motor*.test.ts), traducidos a parámetros de Emergent. Las medidas son de Kiro; no se ajustan a Emergent. Pieza: sol/corte/terminada = [largo, ancho] en mm (null = no documentado); canto = longitud total de canto en mm; pos = lista de (x, y, z) por copia; x / y = solo esa coordenada por copia; boxes = índices de copia de la pieza de Emergent cuando una pieza de Kiro equivale a una parte de ella. emergent = sufijo del id de la parte en Emergent (null = Emergent no tiene la pieza). emergent_v2 / boxes_v2 = lo mismo solo para el motor v2, cuando la pieza cambió (desde la fase 5, v2 separa los travesaños en -rail delantero y -railb trasero).",
+  "_convenciones": {
+    "alto": "Kiro excluye el zócalo/patas; Emergent lo incluye: height = alto de Kiro + plinth.",
+    "reglas_paridad": "Se usan reglas configurables de Emergent para acercarse a Kiro: fondo clavado detrás (overlay), holgura de puerta 2 mm perimetral y entre puertas, descuento de canto activo con 0,45 mm. Las convenciones de producción de Emergent no cambian.",
+    "materiales": "Estructura 18 mm (salvo que el caso diga otra cosa), fondo 3, frentes 18, canto de cuerpo 0,45 y de puertas 2 mm."
+  },
+  "base_rules": {"back_mount": "overlay", "edge_gap": 2, "door_gap": 2, "edge_deduct_cut": true, "edge_thickness": 0.45},
+  "thickness": {"carcass": 18, "back": 3, "front": 18, "drawer": 15},
+  "edge_thickness": {"body": 0.45, "front": 2},
+  "_edge_thickness": "Solo lo usa el motor v2 (grosor del canto asignado a cuerpo y frentes). v1 usa base_rules.edge_thickness para todo.",
+  "warning_map": {"advertencia_luz_entrepano": "shelf_span", "advertencia_ancho_puerta": "door_wide"},
+  "cases": [
+    {
+      "id": "K1", "source": "§5.1 caso 1", "kiro": "closet-cuerpo v2: 900 × 2100 × 560, 3 entrepaños",
+      "template": "closet", "params": {"width": 900, "height": 2100, "depth": 560, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 3, "top": "full", "rod": 0},
+      "rules": {"shelf_setback": 0}, "complete": true,
+      "pieces": [
+        {"kiro": "lateral", "emergent": "-side", "qty": 2, "sol": [2100, 557], "corte": [2100, 556.55], "terminada": [2100, 557], "canto": 4200, "pos": [[0, 0, 3], [882, 0, 3]]},
+        {"kiro": "techo", "emergent": "-top", "qty": 1, "sol": [864, 557], "corte": [864, 556.55], "terminada": [864, 557], "canto": 864, "pos": [[18, 2082, 3]]},
+        {"kiro": "piso", "emergent": "-bottom", "qty": 1, "sol": [864, 557], "corte": [864, 556.55], "terminada": [864, 557], "canto": 864, "pos": [[18, 0, 3]]},
+        {"kiro": "entrepano", "emergent": "-shelf", "qty": 3, "sol": [864, 557], "corte": [864, 556.55], "terminada": [864, 557], "canto": 2592, "y": [520, 1040, 1560]},
+        {"kiro": "fondo", "emergent": "-back", "qty": 1, "sol": [2100, 900], "corte": [2100, 900], "terminada": [2100, 900], "canto": 0, "pos": [[0, 0, 0]]}
+      ],
+      "hardware": {"tornillos_union": 50},
+      "warnings": {"advertencia_luz_entrepano": true},
+      "error": false
+    },
+    {
+      "id": "K1-sin-descuento", "source": "§5.4 variaciones (clóset)", "kiro": "K1 con canto_descuenta_en_corte = false",
+      "template": "closet", "params": {"width": 900, "height": 2100, "depth": 560, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 3, "top": "full", "rod": 0},
+      "rules": {"shelf_setback": 0, "edge_deduct_cut": false},
+      "pieces": [
+        {"kiro": "lateral", "emergent": "-side", "qty": 2, "corte": [2100, 557], "terminada": [2100, 557.45]}
+      ]
+    },
+    {
+      "id": "K2", "source": "§5.1 caso 2", "kiro": "closet-cuerpo v2: 600 × 2100 × 560, tablero 15, sin entrepaños",
+      "template": "closet", "params": {"width": 600, "height": 2100, "depth": 560, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 0, "top": "full", "rod": 0},
+      "thickness": {"carcass": 15}, "rules": {"shelf_setback": 0},
+      "pieces": [
+        {"kiro": "techo", "emergent": "-top", "qty": 1, "sol": [570, 557], "corte": [570, 556.55]},
+        {"kiro": "piso", "emergent": "-bottom", "qty": 1, "sol": [570, 557], "corte": [570, 556.55]},
+        {"kiro": "lateral", "emergent": "-side", "qty": 2, "x": [0, 585]}
+      ],
+      "hardware": {"tornillos_union": 20},
+      "warnings": {"advertencia_luz_entrepano": false},
+      "error": false
+    },
+    {
+      "id": "K3", "source": "§5.1 caso 3", "kiro": "closet-cuerpo v2: profundidad 350, 1 entrepaño (ancho y alto no documentados; se usan 900 × 2100)",
+      "template": "closet", "params": {"width": 900, "height": 2100, "depth": 350, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 1, "top": "full", "rod": 0},
+      "rules": {"shelf_setback": 0},
+      "pieces": [],
+      "hardware": {"tornillos_union": 24}
+    },
+    {
+      "id": "K-L-30-entrepanos", "source": "§5.1 entrepaños que no caben", "kiro": "alto 400, tablero 18, 30 entrepaños → error_geometria_entrepanos_sin_espacio (ancho y fondo no documentados; 900 × 560)",
+      "template": "closet", "params": {"width": 900, "height": 400, "depth": 560, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 30, "top": "full", "rod": 0},
+      "rules": {"shelf_setback": 0}, "pieces": [], "error": true
+    },
+    {
+      "id": "K-L-54", "source": "§5.1 límite", "kiro": "alto 54 con 1 entrepaño → error",
+      "template": "closet", "params": {"width": 900, "height": 54, "depth": 560, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 1, "top": "full", "rod": 0},
+      "rules": {"shelf_setback": 0}, "pieces": [], "error": true
+    },
+    {
+      "id": "K-L-55", "source": "§5.1 límite", "kiro": "alto 55 con 1 entrepaño → se calcula",
+      "template": "closet", "params": {"width": 900, "height": 55, "depth": 560, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 1, "top": "full", "rod": 0},
+      "rules": {"shelf_setback": 0}, "pieces": [], "error": false
+    },
+    {
+      "id": "C1", "source": "§5.2 caso C1", "kiro": "cocina-bajo-puerta v2: 600 × 720 × 560 (cuerpo), zócalo 100, 1 puerta, 1 entrepaño",
+      "template": "base", "params": {"width": 600, "height": 820, "depth": 560, "plinth": 100, "doors": 1, "drawers": 0, "shelves": 1, "top": "rails"},
+      "complete": true,
+      "pieces": [
+        {"kiro": "lateral", "emergent": "-side", "qty": 2, "sol": [720, 557], "corte": [720, 556.55], "terminada": [720, 557], "canto": 1440, "pos": [[0, 100, 3], [582, 100, 3]]},
+        {"kiro": "piso", "emergent": "-bottom", "qty": 1, "sol": [564, 557], "corte": [564, 556.55], "terminada": [564, 557], "canto": 564, "pos": [[18, 100, 3]]},
+        {"kiro": "travesano_delantero", "emergent": "-rail", "boxes": [0], "boxes_v2": null, "qty": 1, "sol": [564, 100], "corte": [564, 99.55], "terminada": [564, 100], "canto": 564, "pos": [[18, 802, 460]]},
+        {"kiro": "travesano_trasero", "emergent": "-rail", "boxes": [1], "emergent_v2": "-railb", "boxes_v2": null, "qty": 1, "sol": [564, 100], "corte": [564, 100], "terminada": [564, 100], "canto": 0, "pos": [[18, 802, 3]]},
+        {"kiro": "entrepano", "emergent": "-shelf", "qty": 1, "sol": [562, 537], "corte": [562, 536.55], "terminada": [562, 537], "canto": 562, "pos": [[19, 451, 3]]},
+        {"kiro": "fondo", "emergent": "-back", "qty": 1, "sol": [720, 600], "corte": [720, 600], "terminada": [720, 600], "canto": 0, "pos": [[0, 100, 0]]},
+        {"kiro": "puerta", "emergent": "-door", "qty": 1, "sol": [716, 596], "corte": [712, 592], "terminada": [716, 596], "canto": 2608, "pos": [[2, 102, 560]]},
+        {"kiro": "zocalo", "emergent": "-plinth", "qty": 1, "sol": [600, 100], "corte": [600, 100], "terminada": [600, 100], "canto": 0, "pos": [[0, 0, 492]]}
+      ],
+      "hardware": {"tornillos_union": 18, "bisagras": 2, "manillas": 1, "patas_niveladoras": 4, "clips_zocalo": 2, "soportes_entrepano": 4},
+      "warnings": {"advertencia_luz_entrepano": false, "advertencia_ancho_puerta": false},
+      "error": false
+    },
+    {
+      "id": "C1-sin-descuento", "source": "§5.4 variaciones (cocina)", "kiro": "C1 con canto_descuenta_en_corte = false",
+      "template": "base", "params": {"width": 600, "height": 820, "depth": 560, "plinth": 100, "doors": 1, "drawers": 0, "shelves": 1, "top": "rails"},
+      "rules": {"edge_deduct_cut": false},
+      "pieces": [
+        {"kiro": "puerta", "emergent": "-door", "qty": 1, "corte": [716, 596], "terminada": [720, 600]}
+      ]
+    },
+    {
+      "id": "C2", "source": "§5.2 caso C2", "kiro": "800 de ancho, zócalo 150, 2 puertas, sin entrepaños (resto como C1)",
+      "template": "base", "params": {"width": 800, "height": 870, "depth": 560, "plinth": 150, "doors": 2, "drawers": 0, "shelves": 0, "top": "rails"},
+      "pieces": [
+        {"kiro": "puerta", "emergent": "-door", "qty": 2, "sol": [716, 397], "corte": [712, 393], "x": [2, 401]},
+        {"kiro": "lateral", "emergent": "-side", "qty": 2, "x": [0, 782], "y": [150, 150]}
+      ],
+      "hardware": {"bisagras": 4, "manillas": 2, "patas_niveladoras": 4, "clips_zocalo": 2, "soportes_entrepano": 0}
+    },
+    {
+      "id": "C3", "source": "§5.2 caso C3", "kiro": "1300 de ancho, 2 puertas, 1 entrepaño (alto, fondo y zócalo como C1)",
+      "template": "base", "params": {"width": 1300, "height": 820, "depth": 560, "plinth": 100, "doors": 2, "drawers": 0, "shelves": 1, "top": "rails"},
+      "pieces": [
+        {"kiro": "puerta", "emergent": "-door", "qty": 2, "sol": [716, 647]},
+        {"kiro": "entrepano", "emergent": "-shelf", "qty": 1, "sol": [1262, null]}
+      ],
+      "hardware": {"bisagras": 6, "patas_niveladoras": 6, "clips_zocalo": 3},
+      "warnings": {"advertencia_luz_entrepano": true, "advertencia_ancho_puerta": false}
+    },
+    {
+      "id": "C-L-puerta-600", "source": "§5.2 límites", "kiro": "puerta de 600 → 2 bisagras (1 puerta, módulo de 604)",
+      "template": "base", "params": {"width": 604, "height": 820, "depth": 560, "plinth": 100, "doors": 1, "drawers": 0, "shelves": 0, "top": "rails"},
+      "pieces": [{"kiro": "puerta", "emergent": "-door", "qty": 1, "sol": [716, 600]}],
+      "hardware": {"bisagras": 2}
+    },
+    {
+      "id": "C-L-puerta-601", "source": "§5.2 límites", "kiro": "puerta de 601 → 3 bisagras (1 puerta, módulo de 605)",
+      "template": "base", "params": {"width": 605, "height": 820, "depth": 560, "plinth": 100, "doors": 1, "drawers": 0, "shelves": 0, "top": "rails"},
+      "pieces": [{"kiro": "puerta", "emergent": "-door", "qty": 1, "sol": [716, 601]}],
+      "hardware": {"bisagras": 3}
+    },
+    {
+      "id": "C-L-patas-1000", "source": "§5.2 límites", "kiro": "módulo de 1000 → 4 patas (2 puertas)",
+      "template": "base", "params": {"width": 1000, "height": 820, "depth": 560, "plinth": 100, "doors": 2, "drawers": 0, "shelves": 0, "top": "rails"},
+      "pieces": [], "hardware": {"patas_niveladoras": 4}
+    },
+    {
+      "id": "C-L-patas-1001", "source": "§5.2 límites", "kiro": "módulo de 1001 → 6 patas (2 puertas)",
+      "template": "base", "params": {"width": 1001, "height": 820, "depth": 560, "plinth": 100, "doors": 2, "drawers": 0, "shelves": 0, "top": "rails"},
+      "pieces": [], "hardware": {"patas_niveladoras": 6}
+    },
+    {
+      "id": "C-L-1400", "source": "§5.2 límites", "kiro": "1400 con 2 puertas (697 cada una) → advertencia_ancho_puerta",
+      "template": "base", "params": {"width": 1400, "height": 820, "depth": 560, "plinth": 100, "doors": 2, "drawers": 0, "shelves": 0, "top": "rails"},
+      "pieces": [{"kiro": "puerta", "emergent": "-door", "qty": 2, "sol": [716, 697]}],
+      "warnings": {"advertencia_ancho_puerta": true}
+    },
+    {
+      "id": "C-L-801", "source": "§5.2 límites", "kiro": "801 con 2 puertas → 397,5 (corte 393,5)",
+      "template": "base", "params": {"width": 801, "height": 820, "depth": 560, "plinth": 100, "doors": 2, "drawers": 0, "shelves": 0, "top": "rails"},
+      "pieces": [{"kiro": "puerta", "emergent": "-door", "qty": 2, "sol": [716, 397.5], "corte": [712, 393.5]}]
+    },
+    {
+      "id": "B1", "source": "§5.3 caso B1", "kiro": "bano-bajo-puerta v2: suspendido, 600 × 500 × 450, 1 puerta, 1 entrepaño",
+      "template": "floating", "params": {"width": 600, "height": 500, "depth": 450, "plinth": 0, "doors": 1, "drawers": 0, "shelves": 1, "top": "rails"},
+      "complete": true,
+      "pieces": [
+        {"kiro": "lateral", "emergent": "-side", "qty": 2, "sol": [500, 447], "corte": [499.55, 446.55], "terminada": [500, 447], "canto": 1892.2, "pos": [[0, 0, 3], [582, 0, 3]]},
+        {"kiro": "piso", "emergent": "-bottom", "qty": 1, "sol": [564, 447], "corte": [564, 446.55], "terminada": [564, 447], "pos": [[18, 0, 3]]},
+        {"kiro": "travesano_delantero", "emergent": "-rail", "boxes": [0], "boxes_v2": null, "qty": 1, "sol": [564, 100], "corte": [564, 99.55], "terminada": [564, 100], "pos": [[18, 482, 350]]},
+        {"kiro": "travesano_trasero", "emergent": "-rail", "boxes": [1], "emergent_v2": "-railb", "boxes_v2": null, "qty": 1, "sol": [564, 100], "corte": [564, 100], "terminada": [564, 100], "pos": [[18, 482, 3]]},
+        {"kiro": "entrepano", "emergent": "-shelf", "qty": 1, "sol": [562, 327], "corte": [562, 326.55], "terminada": [562, 327], "pos": [[19, 116, 103]]},
+        {"kiro": "fondo", "emergent": "-back", "qty": 1, "sol": [500, 600], "corte": [500, 600], "terminada": [500, 600], "pos": [[0, 0, 0]]},
+        {"kiro": "puerta", "emergent": "-door", "qty": 1, "sol": [496, 596], "corte": [492, 592], "terminada": [496, 596], "pos": [[2, 2, 450]]}
+      ],
+      "hardware": {"tornillos_union": 16, "bisagras": 2, "manillas": 1, "colgadores": 2, "soportes_entrepano": 4, "patas_niveladoras": 0},
+      "error": false
+    },
+    {
+      "id": "B2", "source": "§5.3 caso B2", "kiro": "sobre patas de 150, 800 de ancho, 2 puertas, sin entrepaños (alto y fondo como B1)",
+      "template": "floating", "params": {"width": 800, "height": 650, "depth": 450, "plinth": 150, "doors": 2, "drawers": 0, "shelves": 0, "top": "rails"},
+      "complete": true,
+      "pieces": [
+        {"kiro": "lateral", "emergent": "-side", "qty": 2, "y": [150, 150]},
+        {"kiro": "piso", "emergent": "-bottom", "qty": 1},
+        {"kiro": "travesano_delantero", "emergent": "-rail", "boxes": [0], "boxes_v2": null, "qty": 1},
+        {"kiro": "travesano_trasero", "emergent": "-rail", "boxes": [1], "emergent_v2": "-railb", "boxes_v2": null, "qty": 1},
+        {"kiro": "fondo", "emergent": "-back", "qty": 1},
+        {"kiro": "puerta", "emergent": "-door", "qty": 2, "sol": [496, 397], "corte": [492, 393]}
+      ],
+      "hardware": {"patas_niveladoras": 4, "colgadores": 0}
+    },
+    {
+      "id": "B3", "source": "§5.3 caso B3", "kiro": "sobre patas, 1100, 2 puertas, 1 entrepaño (alto de patas 150 como B2; alto y fondo como B1)",
+      "template": "floating", "params": {"width": 1100, "height": 650, "depth": 450, "plinth": 150, "doors": 2, "drawers": 0, "shelves": 1, "top": "rails"},
+      "pieces": [
+        {"kiro": "puerta", "emergent": "-door", "qty": 2, "sol": [496, 547]},
+        {"kiro": "entrepano", "emergent": "-shelf", "qty": 1, "sol": [1062, null]}
+      ],
+      "hardware": {"patas_niveladoras": 6, "bisagras": 4},
+      "warnings": {"advertencia_luz_entrepano": true}
+    },
+    {
+      "id": "B-L-13-entrepanos", "source": "§5.3 límites", "kiro": "alto 520 con 13 entrepaños → error de geometría (ancho, fondo y puertas como B1)",
+      "template": "floating", "params": {"width": 600, "height": 520, "depth": 450, "plinth": 0, "doors": 1, "drawers": 0, "shelves": 13, "top": "rails"},
+      "pieces": [], "error": true
+    },
+    {
+      "id": "B-L-12-entrepanos", "source": "§5.3 límites", "kiro": "alto 520 con 12 entrepaños → se calcula",
+      "template": "floating", "params": {"width": 600, "height": 520, "depth": 450, "plinth": 0, "doors": 1, "drawers": 0, "shelves": 12, "top": "rails"},
+      "pieces": [], "error": false
+    },
+    {
+      "id": "B-L-fondo-120", "source": "§5.3 límites", "kiro": "profundidad 120 → el entrepaño no cabe detrás de las tuberías, error",
+      "template": "floating", "params": {"width": 600, "height": 500, "depth": 120, "plinth": 0, "doors": 1, "drawers": 0, "shelves": 1, "top": "rails"},
+      "pieces": [], "error": true
+    },
+    {
+      "id": "E1", "source": "§5.4 caso E1", "kiro": "estante-simple v2: 800 × 1800 × 300, 1 entrepaño fijo y 3 regulables (Emergent: 4 estantes regulables)",
+      "template": "open", "params": {"width": 800, "height": 1800, "depth": 300, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 4, "top": "full"},
+      "rules": {"shelf_setback": 0}, "complete": true,
+      "pieces": [
+        {"kiro": "lateral", "emergent": "-side", "qty": 2, "sol": [1800, 297], "corte": [1800, 296.55], "canto": 3600, "pos": [[0, 0, 3], [782, 0, 3]]},
+        {"kiro": "techo", "emergent": "-top", "qty": 1, "sol": [764, 297], "corte": [764, 296.55], "canto": 764, "pos": [[18, 1782, 3]]},
+        {"kiro": "piso", "emergent": "-bottom", "qty": 1, "sol": [764, 297], "corte": [764, 296.55], "canto": 764, "pos": [[18, 0, 3]]},
+        {"kiro": "entrepano_fijo", "emergent": null, "qty": 1, "sol": [764, 297], "corte": [764, 296.55], "canto": 764, "pos": [[18, 356, 3]]},
+        {"kiro": "entrepano_regulable", "emergent": "-shelf", "qty": 3, "sol": [762, 297], "corte": [762, 296.55], "canto": 2286, "x": [19, 19, 19], "y": [712, 1068, 1424]},
+        {"kiro": "fondo", "emergent": "-back", "qty": 1, "sol": [1800, 800], "corte": [1800, 800], "canto": 0, "pos": [[0, 0, 0]]}
+      ],
+      "hardware": {"tornillos_union": 18, "soportes_entrepano": 12, "anclajes_antivuelco": 2}
+    },
+    {
+      "id": "E2", "source": "§5.4 caso E2", "kiro": "600 × 720 × 350 sin entrepaños",
+      "template": "open", "params": {"width": 600, "height": 720, "depth": 350, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 0, "top": "full"},
+      "rules": {"shelf_setback": 0}, "pieces": [],
+      "hardware": {"tornillos_union": 16, "soportes_entrepano": 0, "anclajes_antivuelco": 0}
+    },
+    {
+      "id": "E3", "source": "§5.4 caso E3", "kiro": "900 × 2000 × 400 con 2 entrepaños fijos",
+      "template": "open", "params": {"width": 900, "height": 2000, "depth": 400, "plinth": 0, "doors": 0, "drawers": 0, "shelves": 2, "top": "full"},
+      "rules": {"shelf_setback": 0},
+      "pieces": [
+        {"kiro": "entrepano_fijo", "emergent": "-shelf", "qty": 2, "y": [660, 1320]}
+      ],
+      "hardware": {"tornillos_union": 32},
+      "warnings": {"advertencia_luz_entrepano": true}
+    }
+  ]
+}

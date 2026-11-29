@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Pruebas del frontend al guardar",
+      "trigger": "PostFileSave",
+      "matcher": "frontend[\\\\/]src[\\\\/]lib[\\\\/].+\\.(js|mjs)$",
+      "action": {
+        "type": "command",
+        "command": "backend\\.venv\\Scripts\\python.exe .kiro\\hooks-propuestos\\scripts\\run_frontend_tests.py"
+      }
+    }
+  ]
+}

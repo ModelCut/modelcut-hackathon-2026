@@ -1,0 +1,4 @@
+# Development and tests: production dependencies plus the test runner (pytest.ini uses pytest-xdist).
+-r requirements-prod.txt
+pytest==9.2.0
+pytest-xdist==3.8.0

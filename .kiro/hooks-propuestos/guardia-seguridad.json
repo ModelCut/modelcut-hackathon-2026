@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Guardia de seguridad (credenciales, publicación, instalación)",
+      "trigger": "PreToolUse",
+      "action": {
+        "type": "command",
+        "command": "backend\\.venv\\Scripts\\python.exe .kiro\\hooks-propuestos\\scripts\\guard.py"
+      }
+    }
+  ]
+}

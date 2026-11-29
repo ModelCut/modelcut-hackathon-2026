@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Pruebas del backend al guardar",
+      "trigger": "PostFileSave",
+      "matcher": "backend[\\\\/](engine|routes|pdf|ai|core)[\\\\/].+\\.py$",
+      "action": {
+        "type": "command",
+        "command": "backend\\.venv\\Scripts\\python.exe .kiro\\hooks-propuestos\\scripts\\run_backend_tests.py"
+      }
+    }
+  ]
+}
